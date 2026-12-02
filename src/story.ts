@@ -1,0 +1,8 @@
+export const BAR=8/7;
+export const FPS=30;
+export const descriptions=[
+ ['blackout','灯塔熄灭','establishing'],['danger','船逼近暗礁','telephoto'],['notice','窗前发现','close'],['take','手提旧灯','insert'],['boots','靴子踩水','low'],['runshore','沿岸奔跑','tracking'],['bridgeReveal','桥与岛','wide'],['bridgeRun','迎风过桥','medium'],['bridgeTop','桥板受力','overhead'],['bridgePOV','缺口逼近','pov'],['jump','跨过缺口','full'],['rope','回望来船','medium'],['collapse','桥梁崩塌','wide'],['catch','抓住残绳','close'],['hang','悬在海上','overhead'],['swing','回摆跃进','full'],['land','翻上湿岩','medium'],['drop','灯脱手坠落','insert'],['splash','灯落入海','macro'],['dive','主动跳海','wide'],['under','追灯下潜','underwater-wide'],['grab','指尖握灯','underwater-insert'],['protect','怀中护灯','close'],['rise','朝光上浮','underwater-up'],['surface','举灯出水','medium'],['ladder','攀登塔梯','low'],['stairs','旋梯上行','top'],['door','推门入塔','close'],['ignite','火种点亮灯室','hero'],['crank','手压曲柄','mechanical-insert'],['beam','光束穿雨','low-wide'],['captain','船长转舵','close'],['turn','航线转向','overhead'],['strain','卡住再发力','medium'],['rescue','巨浪里穿出','wide'],['safe','驶离暗礁','telephoto'],['rest','松手坐下','close'],['return','海角复亮','establishing'],['end','送灯','endcard']
+];
+export const SHOTS=descriptions.map(([kind,event,lens],i)=>({id:i+1,kind,event,lens,at:i*2*BAR,end:i===38?90:(i+1)*2*BAR,from:Math.round(i*2*BAR*FPS),to:i===38?2700:Math.round((i+1)*2*BAR*FPS)}));
+export function getShot(frame:number){return SHOTS.find(s=>frame>=s.from&&frame<s.to)||SHOTS[38];}
+export const EVENTS={blackout:8,takeLamp:245,bootPlant:296,jumpTakeoff:707,jumpLand:738,bridgeBreak:823,catchRope:916,lampRelease:1184,lampWater:1249,dive:1324,grasp:1482,surface:1657,doorKick:1866,lightOn:1928,beam:2072,turnStart:2200,crankJam:2335,finalBeam:2378};
